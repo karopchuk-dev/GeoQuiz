@@ -50,6 +50,8 @@ fun GeoQuizScreen() {
 
     var currentIndex by rememberSaveable { mutableIntStateOf(0) }
     var answered by rememberSaveable { mutableStateOf(false) }
+    var score by rememberSaveable { mutableIntStateOf(0) }
+    var showResult by rememberSaveable { mutableStateOf(false) }
 
     val context = LocalContext.current
 
@@ -57,6 +59,7 @@ fun GeoQuizScreen() {
         if (answered) return
 
         val message = if (userAnswer == questions[currentIndex].answer) {
+            score++
             "Correct!"
         } else {
             "Incorrect!"
@@ -65,6 +68,33 @@ fun GeoQuizScreen() {
         Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
 
         answered = true
+
+        if (currentIndex == questions.lastIndex) {
+            showResult = true
+        }
+    }
+
+    if (showResult) {
+        AlertDialog(
+            onDismissRequest = {
+                showResult = false
+            },
+            title = {
+                Text("Result")
+            },
+            text = {
+                Text("Correct answers: $score / ${questions.size}")
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showResult = false
+                    }
+                ) {
+                    Text("OK")
+                }
+            }
+        )
     }
 
     Scaffold(
