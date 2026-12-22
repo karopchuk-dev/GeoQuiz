@@ -143,7 +143,7 @@ fun GeoQuizScreen() {
             if (!(currentIndex == questions.lastIndex && answered)) {
                 Button(
                     onClick = {
-                        if (currentIndex < questions.lastIndex) {
+                        if (answered && currentIndex < questions.lastIndex) {
                             currentIndex++
                             answered = false
                         }
