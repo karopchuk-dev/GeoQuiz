@@ -49,10 +49,13 @@ class MainActivity : ComponentActivity() {
 fun GeoQuizScreen() {
 
     var currentIndex by rememberSaveable { mutableIntStateOf(0) }
+    var answered by rememberSaveable { mutableStateOf(false) }
 
     val context = LocalContext.current
 
     fun checkAnswer(userAnswer: Boolean) {
+        if (answered) return
+
         val message = if (userAnswer == questions[currentIndex].answer) {
             "Correct!"
         } else {
@@ -60,6 +63,8 @@ fun GeoQuizScreen() {
         }
 
         Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+
+        answered = true
     }
 
     Scaffold(
@@ -88,16 +93,18 @@ fun GeoQuizScreen() {
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Button(onClick = { checkAnswer(true) }) {
-                    Text("TRUE")
-                }
+            if (!answered) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Button(onClick = { checkAnswer(true) }) {
+                        Text("TRUE")
+                    }
 
-                Button(onClick = { checkAnswer(false) }) {
-                    Text("FALSE")
+                    Button(onClick = { checkAnswer(false) }) {
+                        Text("FALSE")
+                    }
                 }
             }
 
@@ -107,8 +114,10 @@ fun GeoQuizScreen() {
                 onClick = {
                     if (currentIndex < questions.lastIndex) {
                         currentIndex++
+                        answered = false
                     }
                 },
+                enabled = answered,
                 modifier = Modifier.align(Alignment.End)
             ) {
                 Text("NEXT")
