@@ -110,17 +110,19 @@ fun GeoQuizScreen() {
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            Button(
-                onClick = {
-                    if (currentIndex < questions.lastIndex) {
-                        currentIndex++
-                        answered = false
-                    }
-                },
-                enabled = answered,
-                modifier = Modifier.align(Alignment.End)
-            ) {
-                Text("NEXT")
+            if (!(currentIndex == questions.lastIndex && answered)) {
+                Button(
+                    onClick = {
+                        if (currentIndex < questions.lastIndex) {
+                            currentIndex++
+                            answered = false
+                        }
+                    },
+                    enabled = answered && currentIndex < questions.lastIndex,
+                    modifier = Modifier.align(Alignment.End)
+                ) {
+                    Text("NEXT")
+                }
             }
         }
     }
